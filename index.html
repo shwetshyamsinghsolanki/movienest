@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MovieNest - Discover Movies & TV Shows</title>
+    <meta name="description" content="Discover trending movies, TV shows, trailers, ratings, cast and legal streaming platforms with MovieNest.">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://image.tmdb.org">
+    <link rel="preconnect" href="https://api.themoviedb.org">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="nav-container">
+
+            <a href="#" class="logo">
+                <span class="logo-icon"><i class="fas fa-film"></i></span>
+                Movie<span>Nest</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="#" class="active" data-section="home">Home</a>
+                <a href="#trending">Trending</a>
+                <a href="#movies">Movies</a>
+                <a href="#tvshows">TV Shows</a>
+                <a href="#indian">Indian Cinema</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="icon-btn" id="searchToggle" aria-label="Search">
+                    <i class="fas fa-search"></i>
+                </button>
+
+                <button class="menu-btn" id="menuToggle" aria-label="Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+        </div>
+
+        <div class="search-panel" id="searchPanel">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search movies, TV shows..."
+                    autocomplete="off"
+                >
+                <button id="clearSearch" aria-label="Clear search">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero" id="home">
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content">
+                <span class="hero-tag">
+                    <i class="fas fa-fire"></i> TRENDING NOW
+                </span>
+
+                <h1 id="heroTitle">Discover Your Next Favourite</h1>
+
+                <p id="heroDescription">
+                    Explore movies and TV shows, discover new stories
+                    and find where to watch them.
+                </p>
+
+                <div class="hero-meta" id="heroMeta">
+                    <span><i class="fas fa-star"></i> Explore ratings</span>
+                    <span><i class="fas fa-film"></i> Movies & Shows</span>
+                </div>
+
+                <div class="hero-buttons">
+                    <button class="primary-btn" id="heroExplore">
+                        <i class="fas fa-compass"></i> Explore Now
+                    </button>
+
+                    <button class="secondary-btn" id="heroDetails">
+                        <i class="fas fa-info-circle"></i> More Details
+                    </button>
+                </div>
+            </div>
+
+            <div class="hero-indicators" id="heroIndicators"></div>
+        </section>
+
+
+        <!-- SEARCH RESULTS -->
+        <section class="content-section hidden" id="searchResultsSection">
+            <div class="section-heading">
+                <div>
+                    <span class="section-kicker">DISCOVER</span>
+                    <h2>Search Results</h2>
+                    <p id="searchResultText">Find your favourite titles</p>
+                </div>
+            </div>
+
+            <div class="movie-grid" id="searchResults"></div>
+
+            <div class="pagination" id="searchPagination"></div>
+        </section>
+
+
+        <!-- TRENDING -->
+        <section class="content-section" id="trending">
+            <div class="section-heading">
+                <div>
+                    <span class="section-kicker">WHAT'S POPULAR</span>
+                    <h2>Trending Now</h2>
+                    <p>Discover what everyone is watching.</p>
+                </div>
+
+                <div class="section-controls">
+                    <button class="filter-btn active" data-trending="day">Today</button>
+                    <button class="filter-btn" data-trending="week">This Week</button>
+                </div>
+            </div>
+
+            <div class="movie-grid" id="trendingMovies">
+                <div class="loading-state">Loading trending titles...</div>
+            </div>
+        </section>
+
+
+        <!-- POPULAR MOVIES -->
+        <section class="content-section" id="movies">
+            <div class="section-heading">
+                <div>
+                    <span class="section-kicker">BIG SCREEN</span>
+                    <h2>Popular Movies</h2>
+                    <p>Popular movies selected for you.</p>
+                </div>
+
+                <a href="#movies" class="view-all" id="popularMoviesMore">
+                    View All <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="movie-grid" id="popularMovies">
+                <div class="loading-state">Loading movies...</div>
+            </div>
+
+            <div class="pagination" id="moviesPagination"></div>
+        </section>
+
+
+        <!-- TV SHOWS -->
+        <section class="content-section" id="tvshows">
+            <div class="section-heading">
+                <div>
+                    <span class="section-kicker">ON THE SMALL SCREEN</span>
+                    <h2>Popular TV Shows</h2>
+                    <p>Explore popular series and television shows.</p>
+                </div>
+            </div>
+
+            <div class="movie-grid" id="popularTV">
+                <div class="loading-state">Loading TV shows...</div>
+            </div>
+        </section>
+
+
+        <!-- INDIAN CINEMA -->
+        <section class="content-section" id="indian">
+            <div class="section-heading">
+                <div>
+                    <span class="section-kicker">MADE IN INDIA</span>
+                    <h2>Indian Cinema</h2>
+                    <p>Discover Indian movies across languages.</p>
+                </div>
+            </div>
+
+            <div class="movie-grid" id="indianMovies">
+                <div class="loading-state">Loading Indian cinema...</div>
+            </div>
+        </section>
+
+
+        <!-- GENRES -->
+        <section class="content-section" id="genres">
+            <div class="section-heading">
+                <div>
+                    <span class="section-kicker">FIND YOUR MOOD</span>
+                    <h2>Explore Genres</h2>
+                    <p>Choose a genre and discover something new.</p>
+                </div>
+            </div>
+
+            <div class="genre-list" id="genreList">
+                <button class="genre-btn" data-genre="28">Action</button>
+                <button class="genre-btn" data-genre="12">Adventure</button>
+                <button class="genre-btn" data-genre="16">Animation</button>
+                <button class="genre-btn" data-genre="35">Comedy</button>
+                <button class="genre-btn" data-genre="80">Crime</button>
+                <button class="genre-btn" data-genre="18">Drama</button>
+                <button class="genre-btn" data-genre="14">Fantasy</button>
+                <button class="genre-btn" data-genre="27">Horror</button>
+                <button class="genre-btn" data-genre="9648">Mystery</button>
+                <button class="genre-btn" data-genre="10749">Romance</button>
+                <button class="genre-btn" data-genre="878">Sci-Fi</button>
+                <button class="genre-btn" data-genre="53">Thriller</button>
+            </div>
+
+            <div class="movie-grid" id="genreMovies"></div>
+        </section>
+
+    </main>
+
+
+    <!-- MOVIE DETAILS MODAL -->
+    <div class="modal" id="movieModal">
+
+        <div class="modal-backdrop" id="modalBackdrop"></div>
+
+        <div class="modal-content">
+
+            <button class="modal-close" id="modalClose" aria-label="Close">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <div class="modal-hero" id="modalHero">
+                <div class="modal-hero-overlay"></div>
+
+                <div class="modal-hero-info">
+                    <span class="modal-type" id="modalType">MOVIE</span>
+                    <h2 id="modalTitle">Movie Title</h2>
+
+                    <div class="modal-meta" id="modalMeta"></div>
+
+                    <button class="primary-btn" id="trailerButton">
+                        <i class="fas fa-play"></i> Watch Trailer
+                    </button>
+                </div>
+            </div>
+
+
+            <div class="modal-body">
+
+                <div class="details-layout">
+
+                    <div class="details-main">
+
+                        <h3>Overview</h3>
+                        <p id="modalOverview">Loading description...</p>
+
+                        <div class="detail-facts" id="detailFacts"></div>
+
+                        <h3>Cast</h3>
+                        <div class="cast-list" id="castList"></div>
+
+                        <h3>Where to Watch</h3>
+                        <p class="small-note">
+                            Streaming availability depends on your region and subscription.
+                        </p>
+                        <div class="provider-list" id="providerList"></div>
+
+                        <h3>Photos & Screenshots</h3>
+                        <div class="gallery-grid" id="galleryGrid"></div>
+
+                        <h3>Similar Titles</h3>
+                        <div class="similar-grid" id="similarMovies"></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <!-- TRAILER MODAL -->
+    <div class="trailer-modal" id="trailerModal">
+        <div class="trailer-container">
+
+            <button class="trailer-close" id="trailerClose" aria-label="Close trailer">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <div class="video-wrapper">
+                <iframe
+                    id="trailerFrame"
+                    src=""
+                    title="Movie trailer"
+                    allow="autoplay; encrypted-media; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- IMAGE VIEWER -->
+    <div class="image-viewer" id="imageViewer">
+        <button id="imageViewerClose" aria-label="Close image">
+            <i class="fas fa-times"></i>
+        </button>
+
+        <img id="viewerImage" src="" alt="Movie image">
+    </div>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <span class="logo-icon"><i class="fas fa-film"></i></span>
+                    Movie<span>Nest</span>
+                </a>
+
+                <p>
+                    Your destination to discover movies, TV shows,
+                    trailers and legal streaming availability.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <h4>Explore</h4>
+                <a href="#trending">Trending</a>
+                <a href="#movies">Movies</a>
+                <a href="#tvshows">TV Shows</a>
+                <a href="#indian">Indian Cinema</a>
+            </div>
+
+            <div class="footer-links">
+                <h4>Information</h4>
+                <a href="#home">About MovieNest</a>
+                <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">
+                    TMDB
+                </a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© <span id="currentYear"></span> MovieNest. All rights reserved.</p>
+
+            <p class="tmdb-credit">
+                This product uses the TMDB API but is not endorsed or certified by TMDB.
+            </p>
+        </div>
+
+    </footer>
+
+
+    <!-- TOAST NOTIFICATION -->
+    <div class="toast" id="toast"></div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
