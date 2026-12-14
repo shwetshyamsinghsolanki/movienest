@@ -19,7 +19,12 @@ const TMDB_API_KEY =
 const TMDB_BASE_URL = "https://api.themoviedb.org/3";
 
 app.disable("x-powered-by");
-
+// Google Search Console verification
+app.get("/google5b23e1f8ad3a62bd.html", (req, res) => {
+    res.type("text/plain").send(
+        "google-site-verification: google5b23e1f8ad3a62bd.html"
+    );
+});
 app.use(express.static(path.join(__dirname)));
 
 // Health check
